@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["nodejs_18"]
+
+[phases.install]
+cmds = ["cd frontend && npm install && npm run build && cd ../backend && npm install"]
+
+[phases.build]
+cmds = []
+
+[start]
+cmd = "cd backend && NODE_ENV=production node server.js"
